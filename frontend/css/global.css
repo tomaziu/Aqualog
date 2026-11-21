@@ -1,0 +1,73 @@
+/* ==========================================================================
+   ÁquaLog — 3. Estilos globais (tipografia, utilitários, feedback global)
+   ========================================================================== */
+html { font-size: 16px; }
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+  line-height: var(--lh-base);
+  color: var(--text);
+  background: var(--bg-app);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+h1, h2, h3, h4 { font-family: var(--font-display); color: var(--text-strong); line-height: var(--lh-tight); letter-spacing: -.01em; }
+h1 { font-size: var(--fs-2xl); font-weight: var(--fw-black); }
+h2 { font-size: var(--fs-xl); font-weight: var(--fw-bold); }
+h3 { font-size: var(--fs-lg); font-weight: var(--fw-bold); }
+h4 { font-size: var(--fs-md); font-weight: var(--fw-semibold); }
+small { font-size: var(--fs-xs); }
+strong, b { font-weight: var(--fw-semibold); }
+a { text-decoration-thickness: 1px; text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--blue-500); outline-offset: 2px; }
+::selection { background: var(--blue-100); color: var(--navy-900); }
+
+/* Barras de rolagem discretas */
+* { scrollbar-width: thin; scrollbar-color: var(--gray-300) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: var(--radius-pill); border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--gray-400); background-clip: content-box; border: 2px solid transparent; }
+
+/* Utilitários usados pelo JS/HTML existentes */
+.hidden { display: none !important; }
+.hidden-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip: rect(0 0 0 0); pointer-events: none; }
+.erro, .err { color: var(--danger-700); }
+
+/* Indicador de carregamento global (body.loading) */
+#loading-overlay {
+  position: fixed; inset: 0; z-index: calc(var(--z-toast) + 10);
+  display: none; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, .6); backdrop-filter: blur(2px);
+}
+body.loading #loading-overlay { display: flex; }
+.spinner {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 4px solid var(--blue-100); border-top-color: var(--blue-500);
+  animation: aq-spin .8s linear infinite;
+}
+@keyframes aq-spin { to { transform: rotate(360deg); } }
+@keyframes aq-fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes aq-pop { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes aq-shimmer { to { background-position: -200% 0; } }
+
+/* Notificações (toast) — geradas por mostrarToast(tipo, msg) */
+#toast-container {
+  position: fixed; top: var(--sp-4); right: var(--sp-4); z-index: var(--z-toast);
+  display: flex; flex-direction: column; gap: var(--sp-2);
+  width: min(380px, calc(100vw - 2rem)); pointer-events: none;
+}
+.toast {
+  pointer-events: auto;
+  display: flex; align-items: flex-start; gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--gray-900); color: #fff;
+  border-radius: var(--radius-md); box-shadow: var(--shadow-lg);
+  font-size: var(--fs-sm); font-weight: var(--fw-medium); line-height: 1.45;
+  border-left: 4px solid var(--blue-500);
+  animation: aq-fade-up var(--t-base) var(--ease);
+  transition: opacity .3s ease, transform .3s ease;
+}
+.toast-sucesso, .toast-success { border-left-color: var(--success-500); }
+.toast-erro, .toast-error { border-left-color: var(--danger-500); }
+.toast-aviso, .toast-warning, .toast-alerta { border-left-color: var(--warning-500); }
+.toast-info { border-left-color: var(--blue-500); }

@@ -1,0 +1,109 @@
+/* ==========================================================================
+   ÁquaLog Design System — 1. Variáveis globais (tokens)
+   Paleta derivada do logotipo: azul-marinho #012960, azul #0098E8, laranja #FCA400
+   ========================================================================== */
+:root {
+  /* ---- Cores: marca ---- */
+  --navy-950: #001A3D;
+  --navy-900: #002858;           /* mesmo azul do preloader */
+  --navy-800: #0B3A73;
+  --navy-700: #174A8B;
+  --blue-700: #075E9C;
+  --blue-600: #0A78C2;           /* ações primárias (contraste AA com branco) */
+  --blue-500: #0098E8;           /* destaque, foco, mapa */
+  --blue-300: #7CC8F2;
+  --blue-100: #DCEFFB;
+  --blue-50:  #EEF7FD;
+  --orange-500: #FCA400;         /* acento do logotipo (usar com moderação) */
+  --orange-100: #FFF1D6;
+
+  /* ---- Neutros ---- */
+  --white: #FFFFFF;
+  --gray-25:  #F7F9FC;
+  --gray-50:  #F1F5F9;
+  --gray-100: #E6ECF2;
+  --gray-200: #D5DEE8;
+  --gray-300: #B8C4D2;
+  --gray-400: #8D9BAD;
+  --gray-500: #64748B;
+  --gray-600: #4A5A6E;
+  --gray-700: #334155;
+  --gray-800: #1E2B3D;
+  --gray-900: #0F1B2D;
+
+  /* ---- Estados semânticos ---- */
+  --success-700: #0B7A43;  --success-500: #16A34A;  --success-100: #DDF5E7;  --success-50: #F0FBF4;
+  --warning-700: #A15C00;  --warning-500: #F59E0B;  --warning-100: #FDEFC9;  --warning-50: #FFF9EB;
+  --danger-700:  #B42334;  --danger-500:  #DC3545;  --danger-100:  #FBDDE0;  --danger-50:  #FEF3F4;
+  --info-700:    #0A64A4;  --info-500:    #0098E8;  --info-100:    #DCEFFB;  --info-50:    #EEF7FD;
+
+  /* ---- Papéis (aliases usados pelos componentes) ---- */
+  --bg-app: var(--gray-25);
+  --bg-surface: var(--white);
+  --bg-subtle: var(--gray-50);
+  --bg-nav: var(--navy-900);
+  --text-strong: var(--gray-900);
+  --text: var(--gray-700);
+  --text-muted: var(--gray-500);
+  --text-on-dark: #FFFFFF;
+  --text-on-dark-muted: rgba(255, 255, 255, .68);
+  --border: var(--gray-100);
+  --border-strong: var(--gray-200);
+  --primary: var(--blue-600);
+  --primary-hover: var(--blue-700);
+  --primary-soft: var(--blue-50);
+  --focus-ring: 0 0 0 3px rgba(0, 152, 232, .28);
+
+  /* ---- Tipografia ---- */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: 'Montserrat', 'Inter', system-ui, sans-serif;
+  --fs-2xs: .6875rem;   /* 11 */
+  --fs-xs: .75rem;      /* 12 */
+  --fs-sm: .8125rem;    /* 13 */
+  --fs-md: .9375rem;    /* 15 */
+  --fs-lg: 1.0625rem;   /* 17 */
+  --fs-xl: 1.25rem;     /* 20 */
+  --fs-2xl: 1.625rem;   /* 26 */
+  --fs-3xl: 2rem;       /* 32 */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-black: 800;
+  --lh-tight: 1.2;
+  --lh-base: 1.5;
+
+  /* ---- Espaçamento (base 4px) ---- */
+  --sp-1: .25rem;  --sp-2: .5rem;   --sp-3: .75rem;  --sp-4: 1rem;
+  --sp-5: 1.25rem; --sp-6: 1.5rem;  --sp-8: 2rem;    --sp-10: 2.5rem;
+  --sp-12: 3rem;   --sp-16: 4rem;
+
+  /* ---- Bordas e raios ---- */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  /* ---- Sombras (suaves) ---- */
+  --shadow-xs: 0 1px 2px rgba(15, 27, 45, .05);
+  --shadow-sm: 0 1px 3px rgba(15, 27, 45, .07), 0 1px 2px rgba(15, 27, 45, .04);
+  --shadow-md: 0 6px 16px -4px rgba(15, 27, 45, .10), 0 2px 6px -2px rgba(15, 27, 45, .05);
+  --shadow-lg: 0 18px 40px -12px rgba(0, 40, 88, .22);
+
+  /* ---- Movimento ---- */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --t-fast: .14s;
+  --t-base: .22s;
+
+  /* ---- Layout ---- */
+  --sidebar-w: 264px;
+  --sidebar-w-collapsed: 76px;
+  --topbar-h: 64px;
+  --z-sidebar: 40;
+  --z-overlay: 35;
+  --z-topbar: 30;
+  --z-modal: 1000;
+  --z-toast: 2000;
+}

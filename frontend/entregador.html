@@ -9,12 +9,14 @@
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=VT323&family=Share+Tech+Mono&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.0.3/src/regular/style.css">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/entregador.css?v=20261119">
+  <link rel="stylesheet" href="css/entregador.css">
   <link rel="stylesheet" href="preloader.css">
   <script src="preloader.js" defer></script>
 </head>
@@ -95,7 +97,7 @@
     <div class="topo">
       <button onclick="voltarMenu()">← Voltar</button>
       <h1 id="titulo-pedidos">Pedidos</h1>
-      <button onclick="carregarPedidos()" style="background: none; border: none; color: #0098E8; cursor: pointer; font-size: 1.2rem;" title="Atualizar">🔄</button>
+      <button onclick="carregarPedidos()" title="Atualizar" aria-label="Atualizar">🔄</button>
     </div>
     <div id="lista-pedidos"></div>
   </div>

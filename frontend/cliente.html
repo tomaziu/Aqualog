@@ -7,12 +7,13 @@
   <link rel="icon" type="image/x-icon" href="Fovorite_icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800&family=VT323&family=Share+Tech+Mono&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.0.3/src/regular/style.css">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/cliente.css?v=20261120-3">
+  <link rel="stylesheet" href="css/cliente.css">
   <link rel="stylesheet" href="preloader.css">
   <script src="preloader.js" defer></script>
 </head>
@@ -29,10 +30,6 @@
   <header class="topbar">
     <div class="brand">
       <img src="logo-aqualog.png" alt="ÁquaLog" class="brand-logo">
-      <div>
-        <strong id="brandName">AQUA<span>LOG</span></strong>
-        <span id="brandSubtitle">Pedido online da distribuidora</span>
-      </div>
     </div>
   </header>
 
@@ -45,7 +42,7 @@
         </div>
       </div>
       <div id="avisoCliente" class="client-notice"></div>
-      <div id="avisoLojaFechada" class="client-notice" style="border-color:#F3C7C7;background:#FFF5F5;color:#C02D3A;">
+      <div id="avisoLojaFechada" class="client-notice">
         A loja está fechada no momento. Você pode navegar os produtos mas não será possível finalizar pedidos.
       </div>
       <div id="geoPermissionNotice" class="geo-permission-notice">
@@ -241,17 +238,21 @@
     </aside>
   </main>
 
-  <div id="siteConfirmModal" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,40,88,.55);align-items:center;justify-content:center;backdrop-filter:blur(4px)">
-    <div style="background:#FFFFFF;border:1px solid #DCE5ED;padding:28px;max-width:380px;width:90%;box-shadow:0 24px 60px rgba(0,40,88,.24);border-radius:12px">
-      <h3 id="siteConfirmTitle" style="margin:0 0 8px;font-family:'Montserrat',sans-serif;color:#172B42;font-size:18px;font-weight:800;letter-spacing:0"></h3>
-      <p id="siteConfirmMsg" style="margin:0;color:#5B6B7B;font-family:'Inter',sans-serif;font-size:13px;line-height:1.6;white-space:pre-line"></p>
-      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:22px">
-        <button onclick="siteFecharConfirm()" style="padding:10px 20px;border:1px solid #DCE5ED;background:#FFFFFF;color:#5B6B7B;font-family:'Inter',sans-serif;font-weight:700;cursor:pointer;font-size:12px;border-radius:8px">Cancelar</button>
-        <button id="siteConfirmBtn" onclick="siteExecutarConfirm()" style="padding:10px 20px;border:none;background:#0098E8;color:#FFFFFF;font-family:'Inter',sans-serif;font-weight:800;cursor:pointer;font-size:12px;letter-spacing:.5px;border-radius:8px">Confirmar</button>
+  <div id="siteConfirmModal" class="site-modal" style="display:none">
+    <div class="site-modal-panel">
+      <h3 id="siteConfirmTitle"></h3>
+      <p id="siteConfirmMsg"></p>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="siteFecharConfirm()">Cancelar</button>
+        <button id="siteConfirmBtn" class="btn-confirm" onclick="siteExecutarConfirm()">Confirmar</button>
       </div>
     </div>
   </div>
 
+  <script src="js/cliente-utils.js?v=20261120-1"></script>
+  <script src="js/cliente-storage.js?v=20261120-1"></script>
+  <script src="js/cliente-carrinho.js?v=20261120-1"></script>
+  <script src="js/cliente-pedidos.js?v=20261120-1"></script>
   <script>
     var produtos = [];
     var carrinho = [];
@@ -303,26 +304,6 @@
         if (enderecosPreset.length > 10) enderecosPreset = enderecosPreset.slice(0, 10);
         localStorage.setItem(STORAGE_ENDERECOS_PRESET, JSON.stringify(enderecosPreset));
       }
-    }
-
-    function dinheiro(v) {
-      return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-    }
-
-    function confirmacaoTexto(status) {
-      var mapa = {
-        confirmado: 'Confirmado',
-        aguardando_confirmacao: 'Aguardando confirmação da loja',
-        aguardando_pagamento: 'Aguardando pagamento Pix'
-      };
-      return mapa[status] || status || 'Confirmado';
-    }
-
-    function formatarDataHora(valor) {
-      if (!valor) return '-';
-      var data = new Date(valor);
-      if (Number.isNaN(data.getTime())) return '-';
-      return data.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
     }
 
     function mostrarAbaCliente(aba) {
@@ -382,21 +363,8 @@
       document.getElementById('clienteSubtitulo').textContent = 'Escolha uma opção para começar.';
     }
 
-    function escapeHtml(v) {
-      return String(v ?? '')
-        .replaceAll('&', '&amp;')
-        .replaceAll('<', '&lt;')
-        .replaceAll('>', '&gt;')
-        .replaceAll('"', '&quot;')
-        .replaceAll("'", '&#039;');
-    }
-
     function valor(id) {
       return document.getElementById(id).value.trim();
-    }
-
-    function limparTelefone(t) {
-      return String(t || '').replace(/\D/g, '');
     }
 
     function mostrarMsg(el, tipo, texto) {
@@ -407,14 +375,6 @@
     function mostrarMsgHtml(el, tipo, html) {
       el.className = 'notice ' + tipo;
       el.innerHTML = html;
-    }
-
-    function lerJson(chave, padrao) {
-      try {
-        return JSON.parse(localStorage.getItem(chave)) || padrao;
-      } catch (e) {
-        return padrao;
-      }
     }
 
     function salvarDadosCliente(payload) {
@@ -439,16 +399,6 @@
         if (dados[id] && document.getElementById(id)) document.getElementById(id).value = dados[id];
       });
       if (dados.numeroCasa && document.getElementById('numeroCasa')) document.getElementById('numeroCasa').value = dados.numeroCasa;
-    }
-
-    function pedidoFinalizado(status) {
-      return ['entregue', 'cancelado'].includes(String(status || '').toLowerCase());
-    }
-
-    function limparPedidosAntigos(pedidos) {
-      return (pedidos || []).filter(function(p) {
-        return !pedidoFinalizado(p.status);
-      }).slice(0, 8);
     }
 
     function salvarPedidoLocal(pedido, telefone) {
@@ -626,113 +576,6 @@
       }, 1800);
     }
 
-    function renderCodigoPedido(data) {
-      if (!data) return '';
-      if (data.codigo_entrega) {
-        return '<div class="delivery-code-card">' +
-          '<span>Código de entrega liberado</span>' +
-          '<strong>' + escapeHtml(data.codigo_entrega) + '</strong>' +
-          '<small>Passe este código ao entregador somente quando receber o produto.</small>' +
-        '</div>';
-      }
-      if (data.confirmacao_status === 'aguardando_pagamento') {
-        return '<div class="delivery-code-card locked">' +
-          '<span>Código bloqueado</span>' +
-          '<small>Ele aparece aqui automaticamente depois que o Pix for aprovado.</small>' +
-        '</div>';
-      }
-      return '';
-    }
-
-    function statusCurto(status) {
-      var mapa = {
-        recebido: 'Recebido',
-        aguardando_entregador: 'Aguardando entregador',
-        separando: 'Separando',
-        em_preparo: 'Em preparo',
-        saiu_para_entrega: 'A caminho',
-        entregue: 'Entregue',
-        cancelado: 'Cancelado'
-      };
-      return mapa[status] || String(status || '-').replaceAll('_', ' ');
-    }
-
-    function etapaPedido(pedido) {
-      var status = String((pedido && pedido.status) || 'recebido').toLowerCase();
-      var pagamento = String((pedido && pedido.pagamento_status) || '').toLowerCase();
-      var confirmacao = String((pedido && pedido.confirmacao_status) || '').toLowerCase();
-      if (status === 'cancelado' || pagamento === 'expirado') return -1;
-      if (status === 'entregue') return 4;
-      if (status === 'saiu_para_entrega') return 3;
-      if (['aguardando_entregador', 'separando', 'em_preparo'].includes(status)) return 2;
-      if (pagamento === 'pago' || confirmacao === 'confirmado') return 2;
-      if (confirmacao === 'aguardando_pagamento' || pagamento === 'aguardando_pix') return 1;
-      return 0;
-    }
-
-    function renderProgressoPedido(pedido) {
-      var atual = etapaPedido(pedido || {});
-      var cancelado = atual < 0;
-      var etapas = ['Recebido', 'Pix', 'Preparo', 'Entrega', 'Entregue'];
-      return '<div class="order-progress" aria-label="Progresso do pedido">' + etapas.map(function(nome, idx) {
-        var classe = 'todo';
-        if (cancelado) {
-          classe = idx === 0 ? 'cancelled' : 'todo';
-        } else if (idx < atual) {
-          classe = 'done';
-        } else if (idx === atual) {
-          classe = 'active';
-        }
-        var texto = cancelado && idx === 0 ? 'Cancelado' : nome;
-        return '<div class="progress-step ' + classe + '"><span>' + texto + '</span></div>';
-      }).join('') + '</div>';
-    }
-
-    function pagamentoCurto(status) {
-      var mapa = {
-        pago: 'Pago',
-        aguardando_pix: 'Aguardando Pix',
-        recusado: 'Recusado',
-        expirado: 'Expirado'
-      };
-      return mapa[status] || String(status || 'Pix').replaceAll('_', ' ');
-    }
-
-    
-
-    function renderResumoPedido(p) {
-      var endereco = [p.cep, p.endereco, p.numero_casa, p.complemento, p.bairro, p.cidade, p.uf].filter(Boolean).join(', ');
-      var resumoProdutos = p.produto || '-';
-      var descontoLinha = Number(p.desconto_valor || 0) > 0
-        ? '<div class="summary-item"><span>Cupom</span><b>' + escapeHtml(p.cupom_codigo || '-') + ' - ' + dinheiro(p.desconto_valor) + '</b></div>'
-        : '';
-      return '<div class="order-summary">' +
-        '<strong>Pedido #' + escapeHtml(p.id) + '</strong>' +
-        '<div class="summary-grid">' +
-          '<div class="summary-item"><span>Pagamento</span><b>' + escapeHtml(pagamentoCurto(p.pagamento_status)) + '</b></div>' +
-          '<div class="summary-item"><span>Produtos</span><b>' + escapeHtml(resumoProdutos) + '</b></div>' +
-          '<div class="summary-item"><span>Total</span><b>' + dinheiro(p.total) + '</b></div>' +
-          descontoLinha +
-        '</div>' +
-        '<div class="summary-line"><span>Endereço</span><b>' + escapeHtml(endereco || '-') + '</b></div>' +
-      '</div>';
-    }
-
-    function totalCarrinhoBruto() {
-      return carrinho.reduce(function(total, item) {
-        return total + Number(item.preco) * Number(item.quantidade);
-      }, 0);
-    }
-
-    function descontoCarrinho() {
-      if (!cupomAplicado) return 0;
-      return totalCarrinhoBruto() * Number(cupomAplicado.percentual || 0) / 100;
-    }
-
-    function totalCarrinho() {
-      return Math.max(0, totalCarrinhoBruto() - descontoCarrinho());
-    }
-
     function atualizarTotal() {
       elTotal.textContent = dinheiro(totalCarrinho());
       var msg = document.getElementById('cupomMsg');
@@ -740,20 +583,6 @@
         msg.className = 'coupon-msg ok';
         msg.textContent = cupomAplicado.codigo + ' aplicado: -' + dinheiro(descontoCarrinho());
       }
-    }
-
-    function produtoPorId(id) {
-      return produtos.find(function(p) { return Number(p.id) === Number(id); });
-    }
-
-    function itemCarrinho(id) {
-      return carrinho.find(function(item) { return Number(item.produto_id) === Number(id); });
-    }
-
-    function resumoCarrinho() {
-      return carrinho.map(function(item) {
-        return item.nome + ' x' + item.quantidade;
-      }).join(', ');
     }
 
     function renderCarrinho() {
@@ -1691,7 +1520,6 @@ async function carregar() {
         window.setTimeout(function() { selecionado.classList.remove('cart-feedback'); }, 600);
       });
     })();
-  </script>
   </script>
 </body>
 </html>
