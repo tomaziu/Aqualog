@@ -1,87 +1,8 @@
-:root {
-  --navy: #0a0e2e;
-  --blue: #1a237e;
-  --cyan: #00e5ff;
-  --yellow: #ffd600;
-  --silver: #c8d0e0;
-  --light: #e8ecf8;
-  --mid: #8892b0;
-  --box-bg: #111a3e;
-  --stripe: #0d1435;
-  --azul: #00e5ff;
-  --azul-claro: rgba(0, 229, 255, 0.1);
-  --azul-escuro: #00b8d4;
-  --verde: #10b981;
-  --verde-claro: rgba(16, 185, 129, 0.12);
-  --azul-sidebar: #0d1435;
-  --azul-sidebar-hover: #162052;
-  --branco: #111a3e;
-  --texto: #e8ecf8;
-  --texto-secundario: #8892b0;
-  --muted: #8892b0;
-  --borda: rgba(0, 229, 255, 0.15);
-  --fundo: #0a0e2e;
-  --sombra: 0 2px 8px rgba(0,0,0,.3);
-  --sombra-media: 0 8px 24px rgba(0,0,0,.4);
-  --sombra-alta: 0 16px 48px rgba(0,0,0,.5);
-  --raio: 0px;
-  --raio-md: 0px;
-  --transicao: .15s ease;
 
-  /* Spacing scale (4px base) */
-  --space-xs: 4px;
-  --space-sm: 8px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 32px;
-  --space-2xl: 48px;
 
-  /* Border radius scale */
-  --raio-sm: 0px;
-  --raio-md: 4px;
-  --raio-lg: 8px;
-  --raio-full: 999px;
 
-  /* Focus ring */
-  --focus-ring: 2px solid var(--cyan);
-  --focus-offset: 2px;
 
-  /* Typography scale (base 14px, ratio 1.25) */
-  --text-xs: 10px;    /* 0.71rem */
-  --text-sm: 12px;    /* 0.86rem */
-  --text-base: 14px;  /* 1rem */
-  --text-md: 16px;    /* 1.14rem */
-  --text-lg: 18px;    /* 1.29rem */
-  --text-xl: 22px;    /* 1.57rem */
-  --text-2xl: 28px;   /* 2rem */
-  --text-3xl: 36px;   /* 2.57rem */
-  --text-4xl: 44px;   /* 3.14rem */
 
-  /* Button clip-path variants */
-  --btn-clip-sm: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
-  --btn-clip-md: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
-  --btn-clip-lg: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
-
-* {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: 'Share Tech Mono', monospace;
-  color: var(--texto);
-  display: flex;
-  background: var(--fundo);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
 
 body::before {
   content: '';
@@ -92,21 +13,13 @@ body::before {
   z-index: 10000;
 }
 
-::selection {
-  background: rgba(0, 229, 255, 0.3);
-  color: #fff;
-}
+
 
 /* Global focus-visible styles - Critical for accessibility */
-*:focus-visible {
-  outline: 2px solid var(--cyan);
-  outline-offset: 2px;
-}
+
 
 /* Remove default outline only for non-visible focus */
-*:focus:not(:focus-visible) {
-  outline: none;
-}
+
 
 aside {
   width: 240px;
@@ -383,44 +296,15 @@ form {
   border: 1px solid rgba(0, 229, 255, 0.15);
 }
 
-input,
-select,
-button,
-textarea {
-  padding: 10px 14px;
-  border: 1px solid rgba(0, 229, 255, 0.15);
-  border-radius: 0;
-  font-family: 'Share Tech Mono', monospace;
-  font-size: 14px;
-  outline: none;
-  transition: var(--transicao);
-}
 
-button:disabled,
-select:disabled {
-  cursor: not-allowed;
-  opacity: .5;
-}
 
-input,
-select,
-textarea {
-  background: var(--stripe);
-  color: var(--texto);
-}
 
-input:hover,
-select:hover,
-textarea:hover {
-  border-color: rgba(0, 229, 255, 0.25);
-}
 
-input:focus,
-select:focus,
-textarea:focus {
-  border-color: var(--cyan);
-  box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.1);
-}
+
+
+
+
+
 
 /* Ensure focus styles still work for elements that need custom focus rings */
 .btn:focus-visible,
@@ -444,35 +328,13 @@ img-btn:focus-visible,
   outline-offset: 2px;
 }
 
-textarea {
-  resize: vertical;
-  min-height: 80px;
-}
 
-form button,
-.action {
-  border: none;
-  color: var(--navy);
-  background: var(--cyan);
-  font-family: 'Share Tech Mono', monospace;
-  font-weight: 700;
-  cursor: pointer;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  clip-path: var(--btn-clip-md);
-  transition: var(--transicao);
-}
 
-form button:hover,
-.action:hover {
-  background: var(--yellow);
-  box-shadow: none;
-}
 
-form button:active,
-.action:active {
-  transform: none;
-}
+
+
+
+
 
 table {
   width: 100%;
@@ -558,94 +420,34 @@ main table td {
   line-height: 1.35;
 }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px;
-  margin-bottom: 24px;
-}
 
-.card {
-  background: var(--box-bg);
-  padding: 20px;
-  border-radius: 0;
-  border: 1px solid rgba(0, 229, 255, 0.15);
-  transition: var(--transicao);
-}
 
-.card:hover {
-  box-shadow: 0 0 20px rgba(0,229,255,0.1);
-}
 
-.card span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--mid);
-  font-family: 'Oswald', sans-serif;
-  font-size: 12px;
-  margin-bottom: 8px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-}
 
-.card span i {
-  font-size: 15px;
-  color: var(--azul);
-  opacity: .7;
-}
 
-.card-trend {
-  display: none;
-  font-style: normal;
-  font-size: 11px;
-  font-weight: 700;
-  margin-left: 6px;
-  vertical-align: middle;
-}
 
-.card-trend.up {
-  display: inline;
-  color: #34d399;
-}
 
-.card-trend.down {
-  display: inline;
-  color: #f87171;
-}
 
-.card-trend.neutral {
-  display: inline;
-  color: var(--muted);
-}
+
+
+
+
+
+
+
+
+
 
 @keyframes shimmer {
   0% { background-position: -400px 0; }
   100% { background-position: 400px 0; }
 }
 
-.card-skeleton strong {
-  color: transparent !important;
-  background: linear-gradient(90deg, rgba(148,163,184,.08) 25%, rgba(148,163,184,.16) 50%, rgba(148,163,184,.08) 75%);
-  background-size: 800px 100%;
-  animation: shimmer 1.5s infinite linear;
-  border-radius: 6px;
-  min-width: 80px;
-  min-height: 28px;
-}
 
-.card strong {
-  font-family: 'VT323', monospace;
-  font-size: 28px;
-  color: var(--cyan);
-  font-weight: bold;
-  transition: opacity .3s ease;
-}
 
-.card strong.flash {
-  animation: valueFlash .5s ease;
-}
+
+
+
 
 @keyframes valueFlash {
   0% { opacity: .3; transform: translateY(3px); }
@@ -673,10 +475,6 @@ main table td {
 .dash-section-title i {
   font-size: 16px;
   color: var(--azul);
-}
-
-.dash-section .cards {
-  margin-bottom: 0;
 }
 
 .dash-vendas .cards {
@@ -1956,88 +1754,26 @@ main table td {
   padding: 9px 12px;
 }
 
-.empty-list {
-  padding: 24px;
-  background: var(--box-bg);
-  border: 1px solid rgba(0, 229, 255, 0.15);
-  color: var(--mid);
-  font-weight: 500;
-  text-align: center;
-  font-size: 15px;
-}
 
-.modal-backdrop {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 10001;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: rgba(15,23,42,.5);
-  backdrop-filter: blur(4px);
-}
 
-.modal-backdrop.ativo {
-  display: flex;
-}
 
-.modal-panel {
-  width: min(560px, 100%);
-  max-height: min(640px, 90vh);
-  overflow: hidden;
-  background: var(--box-bg);
-  border-radius: 0;
-  border: 2px solid rgba(0, 229, 255, 0.2);
-  box-shadow: var(--sombra-alta);
-  animation: modalIn .2s ease-out;
-}
+
+
+
+
 
 @keyframes modalIn {
   from { opacity: 0; transform: scale(.96) translateY(8px); }
   to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
-.modal-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 16px 20px;
-  border-bottom: 2px solid rgba(0, 229, 255, 0.15);
-  background: var(--stripe);
-}
 
-.modal-head h3 {
-  margin: 0;
-  font-family: 'Oswald', sans-serif;
-  font-size: 18px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: var(--cyan);
-}
 
-.modal-head button {
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  border: 1px solid rgba(0, 229, 255, 0.15);
-  color: var(--mid);
-  background: transparent;
-  font-size: 22px;
-  cursor: pointer;
-  border-radius: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: var(--transicao);
-}
 
-.modal-head button:hover {
-  background: rgba(0, 229, 255, 0.1);
-  color: var(--cyan);
-}
+
+
+
+
 
 .history-list {
   display: grid;
@@ -2883,9 +2619,9 @@ main table td {
 .p-2xl { padding: var(--space-2xl); }
 
 /* Button clip-path utilities */
-.btn-clip-sm { clip-path: var(--btn-clip-sm); }
-.btn-clip-md { clip-path: var(--btn-clip-md); }
-.btn-clip-lg { clip-path: var(--btn-clip-lg); }
+
+
+
 
 /* GPS Admin */
 .gps-icon-entregador {

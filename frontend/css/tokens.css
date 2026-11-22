@@ -1,0 +1,130 @@
+/* ==========================================================================
+   ÁquaLog — Design tokens (fonte única da identidade visual)
+   Tudo que é cor, tipografia, espaçamento, raio, sombra e movimento nasce
+   aqui. Os demais CSS só consomem estas variáveis.
+   Paleta extraída do logotipo oficial.
+   ========================================================================== */
+
+:root {
+  /* ---- 1. Marca (logotipo) ---------------------------------------------- */
+  --aqua-navy:   #002858;   /* "AQUA", confiança e estabilidade */
+  --aqua-blue:   #0098E8;   /* tecnologia, ação principal */
+  --aqua-cyan:   #00A8F8;   /* água, leveza, realces */
+  --aqua-gold:   #F8A000;   /* "LOG", ações estratégicas */
+  --aqua-white:  #FFFFFF;
+
+  /* Variações derivadas (hover/ativo/fundos suaves) */
+  --aqua-blue-700: #0079BD;
+  --aqua-blue-050: #E8F5FD;
+  --aqua-navy-800: #00204A;
+  --aqua-gold-700: #D68600;
+  --aqua-gold-050: #FFF4DF;
+
+  /* ---- 2. Neutros e texto ----------------------------------------------- */
+  --aqua-background: #F4F7FA;
+  --aqua-surface:    #FFFFFF;
+  --aqua-text:       #172B42;
+  --aqua-muted:      #5B6B7B;   /* contraste 5,3:1 sobre branco */
+  --aqua-border:     #DCE5ED;
+  --aqua-border-strong: #C3D0DC;
+
+  /* ---- 3. Estados semânticos -------------------------------------------- */
+  --aqua-success:     #2E9E5B;
+  --aqua-success-050: rgba(46, 158, 91, .12);
+  --aqua-warning:     #F8A000;
+  --aqua-warning-050: rgba(248, 160, 0, .14);
+  --aqua-danger:      #D64550;
+  --aqua-danger-050:  rgba(214, 69, 80, .10);
+  --aqua-info:        #0098E8;
+  --aqua-info-050:    rgba(0, 152, 232, .10);
+
+  /* ---- 4. Tipografia ---------------------------------------------------- */
+  --font-brand:     'Montserrat', 'Inter', system-ui, sans-serif;  /* títulos, números */
+  --font-interface: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --text-xs:   11px;
+  --text-sm:   12px;
+  --text-base: 14px;
+  --text-md:   16px;
+  --text-lg:   18px;
+  --text-xl:   22px;
+  --text-2xl:  28px;
+  --text-3xl:  36px;
+  --text-4xl:  44px;
+
+  --leading-tight: 1.25;
+  --leading-base:  1.5;
+
+  /* ---- 5. Espaçamento (escala de 4px) ----------------------------------- */
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  32px;
+  --space-2xl: 48px;
+
+  /* ---- 6. Raios --------------------------------------------------------- */
+  --radius-sm:     6px;
+  --radius-button: 8px;
+  --radius-card:   12px;
+  --radius-modal:  16px;
+  --radius-full:   999px;
+
+  /* ---- 7. Sombras (discretas) ------------------------------------------- */
+  --shadow-sm: 0 1px 2px rgba(0, 40, 88, .05), 0 4px 12px rgba(0, 40, 88, .04);
+  --shadow-md: 0 8px 24px rgba(0, 40, 88, .09);
+  --shadow-lg: 0 18px 48px rgba(0, 40, 88, .18);
+
+  /* ---- 8. Movimento e foco ---------------------------------------------- */
+  --transition: .18s ease;
+  --focus-ring: 2px solid var(--aqua-blue);
+  --focus-offset: 2px;
+
+  /* ---- 9. Camadas ------------------------------------------------------- */
+  --z-modal: 10001;
+  --z-preloader: 100000;
+
+  /* ==========================================================================
+     ALIASES DE COMPATIBILIDADE
+     Nomes herdados do CSS anterior, mapeados para a paleta oficial para que
+     nenhuma regra existente quebre. Novas regras devem usar os tokens acima.
+     ========================================================================== */
+  --navy:   var(--aqua-navy);
+  --blue:   var(--aqua-blue);
+  --cyan:   var(--aqua-blue);
+  --azul:   var(--aqua-blue);
+  --azul-escuro: var(--aqua-blue-700);
+  --azul-claro:  var(--aqua-info-050);
+  --yellow: var(--aqua-gold);
+  --verde:  var(--aqua-success);
+  --verde-claro: var(--aqua-success-050);
+  --silver: #D3DEE9;
+  --light:  var(--aqua-text);
+  --mid:    var(--aqua-muted);
+  --muted:  var(--aqua-muted);
+
+  --box-bg:   var(--aqua-surface);
+  --branco:   var(--aqua-surface);
+  --stripe:   var(--aqua-background);
+  --fundo:    var(--aqua-background);
+  --texto:    var(--aqua-text);
+  --texto-secundario: var(--aqua-muted);
+  --borda:    var(--aqua-border);
+  --azul-sidebar:       var(--aqua-surface);
+  --azul-sidebar-hover: var(--aqua-background);
+
+  --sombra:       var(--shadow-sm);
+  --sombra-media: var(--shadow-md);
+  --sombra-alta:  var(--shadow-lg);
+  --raio:    var(--radius-card);
+  --raio-sm: var(--radius-button);
+  --raio-md: 10px;
+  --raio-lg: 14px;
+  --raio-full: var(--radius-full);
+  --transicao: var(--transition);
+
+  /* Cantos cortados foram abandonados; mantidos como "none" por segurança */
+  --btn-clip-sm: none;
+  --btn-clip-md: none;
+  --btn-clip-lg: none;
+}

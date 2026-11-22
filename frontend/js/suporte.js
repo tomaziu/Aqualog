@@ -122,11 +122,11 @@ function abrirImagemSuporte(src) {
 
   var modal = document.createElement('div');
   modal.id = 'imagemSuporteModal';
-  modal.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,14,26,.85);backdrop-filter:blur(8px);cursor:pointer;animation:fadeImgIn .2s ease';
+  modal.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,32,74,.82);backdrop-filter:blur(8px);cursor:pointer;animation:fadeImgIn .2s ease';
 
   modal.innerHTML =
-    '<img src="' + src + '" style="max-width:92vw;max-height:90vh;border-radius:12px;box-shadow:0 16px 48px rgba(0,0,0,.6);object-fit:contain;border:1px solid rgba(148,163,184,.15)">' +
-    '<button style="position:fixed;top:16px;right:16px;width:40px;height:40px;border:none;border-radius:10px;background:rgba(15,23,42,.8);color:#e2e8f0;font-size:22px;cursor:pointer;border:1px solid rgba(148,163,184,.15);display:flex;align-items:center;justify-content:center" onclick="fecharImagemSuporte()">&times;</button>';
+    '<img src="' + src + '" style="max-width:92vw;max-height:90vh;border-radius:12px;box-shadow:0 16px 48px rgba(0,20,48,.5);object-fit:contain;border:1px solid rgba(255,255,255,.18)">' +
+    '<button style="position:fixed;top:16px;right:16px;width:40px;height:40px;border:none;border-radius:10px;background:rgba(0,40,88,.85);color:#FFFFFF;font-size:22px;cursor:pointer;border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center" onclick="fecharImagemSuporte()">&times;</button>';
 
   modal.addEventListener('click', function(e) {
     if (e.target === modal) fecharImagemSuporte();
