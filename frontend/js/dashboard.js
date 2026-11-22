@@ -6,15 +6,15 @@ var lastUpdateTime = null;
 
 function corStatus(status) {
   var mapa = {
-    'recebido': '#ff9800',
-    'aguardando_entregador': '#7e57c2',
-    'separando': '#00acc1',
-    'em_preparo': '#ffc107',
-    'saiu_para_entrega': '#2196f3',
-    'entregue': '#4caf50',
-    'cancelado': '#f44336'
+    'recebido': '#00A8F8',
+    'aguardando_entregador': '#F8A000',
+    'separando': '#0079BD',
+    'em_preparo': '#FFCB66',
+    'saiu_para_entrega': '#002858',
+    'entregue': '#2E9E5B',
+    'cancelado': '#D64550'
   };
-  return mapa[status] || '#9e9e9e';
+  return mapa[status] || '#8FA3B5';
 }
 
 function statusLabel(s) {
@@ -205,14 +205,16 @@ async function carregarDashboard() {
           datasets: [{
             data: statusData.map(function(s) { return s.value; }),
             backgroundColor: statusData.map(function(s) { return s.color; }),
-            borderWidth: 0
+            borderColor: '#FFFFFF',
+            borderWidth: 2
           }]
         },
         options: {
           responsive: true,
-          maintainAspectRatio: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
           plugins: {
-            legend: { position: 'bottom', labels: { font: { size: 11 }, padding: 12 } }
+            legend: { position: 'bottom', labels: { font: { size: 11, family: 'Inter' }, color: '#5B6B7B', padding: 12, usePointStyle: true, boxWidth: 8 } }
           }
         }
       });
@@ -229,19 +231,21 @@ async function carregarDashboard() {
           labels: bairroData.map(function(b) { return b.label; }),
           datasets: [{
             data: bairroData.map(function(b) { return b.value; }),
-            backgroundColor: '#1565c0',
-            borderRadius: 4
+            backgroundColor: '#0098E8',
+            hoverBackgroundColor: '#0079BD',
+            borderRadius: 6,
+            maxBarThickness: 44
           }]
         },
         options: {
           responsive: true,
-          maintainAspectRatio: true,
+          maintainAspectRatio: false,
           plugins: {
             legend: { display: false }
           },
           scales: {
-            y: { beginAtZero: true, ticks: { stepSize: 1, font: { size: 11 } } },
-            x: { ticks: { font: { size: 10 } } }
+            y: { beginAtZero: true, grid: { color: '#EAF0F6' }, border: { display: false }, ticks: { precision: 0, color: '#5B6B7B', font: { size: 11, family: 'Inter' } } },
+            x: { grid: { display: false }, ticks: { color: '#5B6B7B', font: { size: 11, family: 'Inter' } } }
           }
         }
       });

@@ -1,0 +1,159 @@
+/* ==========================================================================
+   ÁquaLog — Base global
+   Reset, elementos HTML fundamentais e controles de formulário.
+   Usa :where() em seletores genéricos para manter especificidade zero e
+   permitir que CSS de página e de componente sobrescrevam sem !important.
+   ========================================================================== */
+
+/* ---- Reset ---------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+          text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  max-width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--aqua-text);
+  background: var(--aqua-background);
+  font-family: var(--font-interface);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---- Mídia e texto -------------------------------------------------------- */
+:where(img, svg, video, canvas) {
+  max-width: 100%;
+}
+
+:where(img) {
+  height: auto;
+}
+
+:where(h1, h2, h3, h4) {
+  font-family: var(--font-brand);
+  line-height: var(--leading-tight);
+  color: var(--aqua-navy);
+}
+
+:where(a) {
+  color: var(--aqua-blue-700);
+}
+
+:where(table) {
+  border-collapse: collapse;
+}
+
+::selection {
+  background: rgba(0, 152, 232, .22);
+  color: var(--aqua-navy);
+}
+
+/* ---- Foco visível (acessibilidade) --------------------------------------- */
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ---- Controles de formulário --------------------------------------------- */
+:where(input, select, button, textarea) {
+  padding: 10px 14px;
+  border: 1px solid var(--aqua-border);
+  border-radius: var(--radius-button);
+  font-family: inherit;
+  font-size: var(--text-base);
+  line-height: 1.4;
+  outline: none;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    background-color var(--transition),
+    color var(--transition),
+    transform var(--transition);
+}
+
+:where(input, select, textarea) {
+  color: var(--aqua-text);
+  background: var(--aqua-surface);
+}
+
+:where(input, textarea)::placeholder {
+  color: #7B8A99;
+  opacity: 1;
+}
+
+:where(input:hover, select:hover, textarea:hover) {
+  border-color: var(--aqua-border-strong);
+}
+
+:where(input:focus, select:focus, textarea:focus) {
+  border-color: var(--aqua-blue);
+  box-shadow: 0 0 0 3px rgba(0, 152, 232, .16);
+}
+
+/* Estado de validação (usado com required / :user-invalid) */
+:where(input, select, textarea):user-invalid,
+:where(input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--aqua-danger);
+  box-shadow: 0 0 0 3px var(--aqua-danger-050);
+}
+
+:where(input[type="checkbox"], input[type="radio"]) {
+  padding: 0;
+  accent-color: var(--aqua-blue);
+}
+
+:where(textarea) {
+  min-height: 80px;
+  resize: vertical;
+}
+
+:where(button:disabled, select:disabled, input:disabled) {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+/* Botão primário padrão de formulário */
+:where(form button, .action) {
+  border: 0;
+  color: var(--aqua-white);
+  background: var(--aqua-blue);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+:where(form button, .action):hover:not(:disabled) {
+  background: var(--aqua-blue-700);
+}
+
+:where(form button, .action):active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* ---- Movimento reduzido --------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms;
+    animation-iteration-count: 1;
+    scroll-behavior: auto;
+    transition-duration: .01ms;
+  }
+}

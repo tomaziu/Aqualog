@@ -7,11 +7,10 @@
   <link rel="icon" type="image/x-icon" href="Fovorite_icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap">
-  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="css/variables.css">
-  <link rel="stylesheet" href="css/reset.css">
-  <link rel="stylesheet" href="css/global.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.0.3/src/regular/style.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/cliente.css">
   <link rel="stylesheet" href="preloader.css">
@@ -30,6 +29,10 @@
   <header class="topbar">
     <div class="brand">
       <img src="logo-aqualog.png" alt="ÁquaLog" class="brand-logo">
+      <div>
+        <strong id="brandName">AQUA<span>LOG</span></strong>
+        <span id="brandSubtitle">Pedido online da distribuidora</span>
+      </div>
     </div>
   </header>
 
@@ -42,7 +45,7 @@
         </div>
       </div>
       <div id="avisoCliente" class="client-notice"></div>
-      <div id="avisoLojaFechada" class="client-notice">
+      <div id="avisoLojaFechada" class="client-notice" style="border-color:#F3C7C7;background:#FFF5F5;color:#C02D3A;">
         A loja está fechada no momento. Você pode navegar os produtos mas não será possível finalizar pedidos.
       </div>
       <div id="geoPermissionNotice" class="geo-permission-notice">
@@ -238,13 +241,13 @@
     </aside>
   </main>
 
-  <div id="siteConfirmModal" class="site-modal" style="display:none">
-    <div class="site-modal-panel">
-      <h3 id="siteConfirmTitle"></h3>
-      <p id="siteConfirmMsg"></p>
-      <div class="modal-actions">
-        <button class="btn-cancel" onclick="siteFecharConfirm()">Cancelar</button>
-        <button id="siteConfirmBtn" class="btn-confirm" onclick="siteExecutarConfirm()">Confirmar</button>
+  <div id="siteConfirmModal" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,40,88,.55);align-items:center;justify-content:center;backdrop-filter:blur(4px)">
+    <div style="background:#FFFFFF;border:1px solid #DCE5ED;padding:28px;max-width:380px;width:90%;box-shadow:0 24px 60px rgba(0,40,88,.24);border-radius:12px">
+      <h3 id="siteConfirmTitle" style="margin:0 0 8px;font-family:'Montserrat',sans-serif;color:#172B42;font-size:18px;font-weight:800;letter-spacing:0"></h3>
+      <p id="siteConfirmMsg" style="margin:0;color:#5B6B7B;font-family:'Inter',sans-serif;font-size:13px;line-height:1.6;white-space:pre-line"></p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:22px">
+        <button onclick="siteFecharConfirm()" style="padding:10px 20px;border:1px solid #DCE5ED;background:#FFFFFF;color:#5B6B7B;font-family:'Inter',sans-serif;font-weight:700;cursor:pointer;font-size:12px;border-radius:8px">Cancelar</button>
+        <button id="siteConfirmBtn" onclick="siteExecutarConfirm()" style="padding:10px 20px;border:none;background:#0098E8;color:#FFFFFF;font-family:'Inter',sans-serif;font-weight:800;cursor:pointer;font-size:12px;letter-spacing:.5px;border-radius:8px">Confirmar</button>
       </div>
     </div>
   </div>

@@ -73,9 +73,9 @@ async function desenharRotaAdmin(entregaId, lat1, lng1, lat2, lng2) {
   }
   var rota = await buscarRotaOSRM(lat1, lng1, lat2, lng2);
   if (rota) {
-    adminRoutes[entregaId] = L.polyline(rota, { color: '#06b6d4', weight: 5, opacity: .9 }).addTo(adminMap);
+    adminRoutes[entregaId] = L.polyline(rota, { color: '#0098E8', weight: 5, opacity: .9 }).addTo(adminMap);
   } else {
-    adminRoutes[entregaId] = L.polyline([[lat1, lng1], [lat2, lng2]], { color: '#06b6d4', weight: 4, opacity: .7, dashArray: '8,6' }).addTo(adminMap);
+    adminRoutes[entregaId] = L.polyline([[lat1, lng1], [lat2, lng2]], { color: '#0098E8', weight: 4, opacity: .7, dashArray: '8,6' }).addTo(adminMap);
   }
 }
 
